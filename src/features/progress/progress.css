@@ -1,0 +1,31 @@
+.pg { --pg-series: var(--accent); --pg-surface: var(--bg); --pg-border: var(--line); --pg-muted: var(--muted); }
+.pg button[aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pg-muted { color: var(--pg-muted); font-size: 0.875rem; }
+.pg-up { color: var(--accent); }
+.pg-down { color: var(--danger); }
+.pg h2 { margin: 24px 0 8px; }
+.pg-list, .pg-tiles { list-style: none; padding: 0; }
+.pg-list li { margin-bottom: 0.5rem; }
+.pg .pg-list a { box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between;
+  align-items: center; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--pg-border);
+  border-radius: 8px; color: inherit; text-decoration: none; }
+.pg-list a > span:first-child { display: flex; flex-direction: column; }
+.pg-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
+.pg-tiles li { display: flex; flex-direction: column; border: 1px solid var(--pg-border); border-radius: 8px;
+  padding: 0.6rem; }
+.pg-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.pg-table th, .pg-table td { text-align: left; padding: 0.4rem; border-bottom: 1px solid var(--pg-border);
+  font-weight: 400; vertical-align: top; }
+.pg-table thead th { font-weight: 600; }
+.pg-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; }
+.pg-filters [role='group'] { display: flex; gap: 0.25rem; }
+.pg-chart { width: 100%; min-width: 0; overflow: hidden; }
+.pg-chart svg { display: block; touch-action: pan-y; }
+.pg-grid, .pg-cross { stroke: var(--pg-border); stroke-width: 1; }
+.pg-cross { stroke: var(--pg-muted); }
+.pg-line { fill: none; stroke: var(--pg-series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pg-dot { fill: var(--pg-series); stroke: var(--pg-surface); stroke-width: 2; }
+.pg-tick { fill: var(--pg-muted); font-size: 11px; }
+.pg-readout { margin: 0.25rem 0 0; }
+.pg-back { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+.pg-last { margin: 0.25rem 0; font-size: 0.875rem; color: var(--muted); }

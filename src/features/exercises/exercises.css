@@ -1,0 +1,85 @@
+/* Hereda tipografía y colores de la app; se puede ajustar con estas variables. */
+.ex {
+  --ex-border: color-mix(in srgb, currentColor 22%, transparent);
+  --ex-soft: color-mix(in srgb, currentColor 7%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.ex *, .ex *::before, .ex *::after { box-sizing: border-box; }
+.ex [hidden] { display: none !important; }
+.ex input, .ex select, .ex button { font: inherit; color: inherit; }
+.ex input, .ex select, .ex-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ex-border);
+  border-radius: 0.5rem;
+  background: var(--ex-soft);
+  font-size: 1rem;
+}
+.ex select option { color: CanvasText; background: Canvas; }
+.ex-button { cursor: pointer; }
+.ex-button:disabled { cursor: default; opacity: 0.55; }
+.ex-link { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+.ex-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.5rem; }
+.ex-search { grid-column: 1 / -1; width: 100%; }
+.ex-summary { display: flex; justify-content: space-between; gap: 1rem; margin-block: 0.75rem; }
+.ex-list { list-style: none; margin: 0; padding: 0; }
+.ex-row { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--ex-border); }
+.ex-row-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.ex-row-main > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.ex-thumb {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  background: var(--ex-soft);
+}
+.ex-thumb--empty { display: grid; place-items: center; font-weight: 600; }
+.ex-name { font-weight: 600; }
+.ex-muted { opacity: 0.7; font-size: 0.875rem; }
+.ex-add { flex: none; }
+.ex-more { display: block; margin: 1rem auto; }
+.ex-figure { margin: 0 0 1rem; }
+.ex-video { display: block; width: 100%; max-height: 60vh; border-radius: 0.75rem; background: var(--ex-soft); }
+.ex-novideo, .ex-note { padding: 0.75rem 1rem; border: 1px dashed var(--ex-border); border-radius: 0.75rem; }
+.ex-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; }
+.ex-facts dt { opacity: 0.7; font-size: 0.875rem; }
+.ex-facts dd { margin: 0; }
+.ex-attribution { margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.7; }
+.ex a { color: inherit; }
+.ex-dialog {
+  width: min(46rem, 100vw);
+  height: min(90dvh, 100%);
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--ex-border);
+  border-radius: 0.75rem;
+  color: CanvasText;
+  background: Canvas;
+  overflow-y: auto;
+}
+.ex-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.ex-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: Canvas;
+}
