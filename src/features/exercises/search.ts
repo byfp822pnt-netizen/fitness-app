@@ -1,3 +1,4 @@
+import { isInLibrary } from './strength';
 import type { Catalog, Difficulty, CatalogExercise } from './types';
 
 export interface Filters {
@@ -5,9 +6,11 @@ export interface Filters {
   muscle: string;
   equipment: string;
   difficulty: Difficulty | '';
+  /** true = incluir también los retirados de la biblioteca (ver strength.ts). */
+  showAll: boolean;
 }
 
-export const emptyFilters: Filters = { query: '', muscle: '', equipment: '', difficulty: '' };
+export const emptyFilters: Filters = { query: '', muscle: '', equipment: '', difficulty: '', showAll: false };
 
 /** Minúsculas, sin tildes y con guiones tratados como espacios. */
 export function normalize(text: string): string {
@@ -35,6 +38,7 @@ export function searchExercises(catalog: Catalog, filters: Filters): CatalogExer
   const words = query.split(' ').filter(Boolean);
   const matches = catalog.exercises.filter(
     (e) =>
+      (filters.showAll || isInLibrary(e)) &&
       (!filters.muscle || e.primaryMuscles.includes(filters.muscle)) &&
       (!filters.equipment || e.equipment.includes(filters.equipment)) &&
       (!filters.difficulty || e.difficulty === filters.difficulty) &&

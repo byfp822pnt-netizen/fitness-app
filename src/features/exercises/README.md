@@ -11,6 +11,13 @@ La app importa solo desde `index.tsx`: `useExercise`, `ExercisePicker`,
   con gzip); debe entrar en el precaché para funcionar sin conexión. Los videos
   no están disponibles sin conexión.
 
+## Biblioteca de fuerza
+
+La lista y el selector ocultan los ejercicios retirados según `strength.ts`
+(categorías completas, equipo y ejercicios sueltos). Los 850 siguen en `data/catalog.json`,
+así que las rutinas y registros que usen uno retirado no cambian. La casilla
+"Mostrar también los ejercicios retirados" los recupera.
+
 ## Videos
 
 Solo `media.ts` decide la fuente. En desarrollo: vistas previas con marca de agua.

@@ -52,6 +52,37 @@ describe('búsqueda', () => {
   });
 });
 
+describe('biblioteca de fuerza', () => {
+  const names = (showAll: boolean) => search({ showAll }).map((e) => e.nameEn);
+
+  it('por defecto deja fuera cardio, movilidad, estiramientos, pliometría y pruebas', () => {
+    for (const out of ['Assault Bike', 'Box Jump', 'Doorway Stretch', '3-Minute Step Test']) {
+      expect(names(false)).not.toContain(out);
+      expect(names(true)).toContain(out);
+    }
+  });
+
+  it('conserva fuerza con peso libre, corporal e isométrica', () => {
+    for (const kept of ['Barbell Squat', 'Front Plank on Elbows', 'Turkish Get-Up', 'Dumbbell Cossack Squat']) {
+      expect(names(false)).toContain(kept);
+    }
+  });
+
+  it('deja fuera lo que requiere banda o balón medicinal', () => {
+    for (const e of search({})) {
+      expect(e.equipment).not.toContain('Band');
+      expect(e.equipment).not.toContain('Medicine Ball');
+    }
+    expect(names(false)).not.toContain('Band Row');
+    expect(names(true)).toContain('Band Row');
+  });
+
+  it('un ejercicio retirado se sigue encontrando por id', () => {
+    const bike = catalog.exercises.find((e) => e.nameEn === 'Assault Bike')!;
+    expect(findExercise(catalog, bike.id)?.name).toBe(bike.name);
+  });
+});
+
 describe('medios', () => {
   const bench = findExercise(catalog, search({ query: 'barbell bench press' })[0].id)!;
 

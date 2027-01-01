@@ -45,8 +45,17 @@ export function ExerciseList({ catalog, filters, onFiltersChange, onOpen, action
     onFiltersChange({ ...filters, ...patch });
   };
 
-  const options = (group: 'muscles' | 'equipment') =>
-    Object.entries(catalog.labels[group]).sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  // Solo se ofrecen músculos y equipo que tengan algún ejercicio visible.
+  const pool = useMemo(
+    () => searchExercises(catalog, { ...emptyFilters, showAll: filters.showAll }),
+    [catalog, filters.showAll],
+  );
+  const options = (group: 'muscles' | 'equipment') => {
+    const used = new Set(pool.flatMap((e) => (group === 'muscles' ? e.primaryMuscles : e.equipment)));
+    return Object.entries(catalog.labels[group])
+      .filter(([key]) => used.has(key) || key === filters[group === 'muscles' ? 'muscle' : 'equipment'])
+      .sort((a, b) => a[1].localeCompare(b[1], 'es'));
+  };
 
   const filtered = Object.values(filters).some(Boolean);
 
@@ -83,6 +92,10 @@ export function ExerciseList({ catalog, filters, onFiltersChange, onOpen, action
             <option key={key} value={key}>{label(catalog, 'difficulties', key)}</option>
           ))}
         </select>
+        <label className="ex-toggle">
+          <input type="checkbox" checked={filters.showAll} onChange={(e) => set({ showAll: e.target.checked })} />
+          Mostrar también los ejercicios retirados
+        </label>
       </div>
 
       <div className="ex-summary">
