@@ -68,6 +68,11 @@ describe('biblioteca de fuerza', () => {
     }
   });
 
+  it('deja fuera lo que requiere cajón o cintas de suspensión, salvo si sirve un banco', () => {
+    for (const out of ['Step Up', 'Box Squats', 'Suspension Row']) expect(names(false)).not.toContain(out);
+    for (const kept of ['Dumbbell Bulgarian Split Squat', 'Negative Pull-Up']) expect(names(false)).toContain(kept);
+  });
+
   it('deja fuera lo que requiere banda o balón medicinal', () => {
     for (const e of search({})) {
       expect(e.equipment).not.toContain('Band');

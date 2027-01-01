@@ -13,15 +13,26 @@ import type { CatalogExercise } from './types';
 const REMOVED_CATEGORIES = new Set(['Cardio', 'Stretch', 'Mobility', 'Plyometric', 'Test']);
 
 /** Se retira cualquier ejercicio que requiera este equipo (valores de `equipment`). */
-const REMOVED_EQUIPMENT = new Set(['Band', 'Medicine Ball']);
+const REMOVED_EQUIPMENT = new Set(['Band', 'Medicine Ball', 'Box', 'Suspension Straps']);
 
-/** Ejercicios sueltos (nombre en inglés) que se quedan aunque su categoría salga. */
+/** Ejercicios sueltos (nombre en inglés) que se quedan aunque su categoría o equipo salga. */
 const KEEP = new Set([
   'Turkish Get-Up',
   'Turkish Get-Up (Dumbbell)',
   'Kettlebell Turkish Get-Up',
   'Cossack Squat',
   'Dumbbell Cossack Squat',
+  // MoveKit les pone cajón, pero solo hace de apoyo o asiento: sirve un banco.
+  'Dumbbell Bulgarian Split Squat',
+  'One Leg Barbell Squat',
+  'Decline Push Up',
+  'Incline Push Up',
+  'Incline Push-Up Reverse Grip',
+  'Elevated Pike Push-Up',
+  'Dumbbell Feet Elevated Glute Bridge',
+  'Dumbbell Seated Rear Delt Fly',
+  'Seated Calf Raise',
+  'Negative Pull-Up',
 ]);
 
 /** Ejercicios sueltos (nombre en inglés) que salen aunque su categoría se quede. */
