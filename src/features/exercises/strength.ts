@@ -38,11 +38,11 @@ const KEEP = new Set([
 /** Ejercicios sueltos (nombre en inglés) que salen aunque su categoría se quede. */
 const REMOVE = new Set<string>([]);
 
-export const isTest = (e: CatalogExercise) => /\bTest\b/.test(e.nameEn);
+export const isTest = (e: CatalogExercise) => /\bTest\b/.test(e.name);
 
 export function isInLibrary(e: CatalogExercise): boolean {
-  if (REMOVE.has(e.nameEn)) return false;
-  if (KEEP.has(e.nameEn)) return true;
+  if (REMOVE.has(e.name)) return false;
+  if (KEEP.has(e.name)) return true;
   if (isTest(e) && REMOVED_CATEGORIES.has('Test')) return false;
   if (e.equipment.some((q) => REMOVED_EQUIPMENT.has(q))) return false;
   return !REMOVED_CATEGORIES.has(e.movementPattern[0]);

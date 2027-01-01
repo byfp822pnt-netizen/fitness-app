@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { label } from './catalog';
 import { getMedia } from './media';
 import { emptyFilters, searchExercises, type Filters } from './search';
-import type { Catalog, Difficulty, CatalogExercise } from './types';
+import type { Catalog, CatalogExercise } from './types';
 
 const PAGE = 40;
 
@@ -45,17 +45,13 @@ export function ExerciseList({ catalog, filters, onFiltersChange, onOpen, action
     onFiltersChange({ ...filters, ...patch });
   };
 
-  // Solo se ofrecen músculos y equipo que tengan algún ejercicio visible.
-  const pool = useMemo(
-    () => searchExercises(catalog, { ...emptyFilters, showAll: filters.showAll }),
-    [catalog, filters.showAll],
-  );
-  const options = (group: 'muscles' | 'equipment') => {
-    const used = new Set(pool.flatMap((e) => (group === 'muscles' ? e.primaryMuscles : e.equipment)));
-    return Object.entries(catalog.labels[group])
-      .filter(([key]) => used.has(key) || key === filters[group === 'muscles' ? 'muscle' : 'equipment'])
+  // Solo se ofrecen los músculos que tengan algún ejercicio en la biblioteca.
+  const muscles = useMemo(() => {
+    const used = new Set(searchExercises(catalog, emptyFilters).flatMap((e) => e.primaryMuscles));
+    return Object.entries(catalog.labels.muscles)
+      .filter(([key]) => used.has(key))
       .sort((a, b) => a[1].localeCompare(b[1], 'es'));
-  };
+  }, [catalog]);
 
   const filtered = Object.values(filters).some(Boolean);
 
@@ -65,37 +61,22 @@ export function ExerciseList({ catalog, filters, onFiltersChange, onOpen, action
         <input
           type="search"
           className="ex-search"
-          placeholder="Buscar ejercicio (p. ej. sentadilla)"
+          placeholder="Buscar ejercicio (p. ej. squat)"
           aria-label="Buscar ejercicio"
           value={filters.query}
           onChange={(e) => set({ query: e.target.value })}
         />
-        <select aria-label="Músculo" value={filters.muscle} onChange={(e) => set({ muscle: e.target.value })}>
-          <option value="">Músculo</option>
-          {options('muscles').map(([key, text]) => (
-            <option key={key} value={key}>{text}</option>
-          ))}
-        </select>
-        <select aria-label="Equipo" value={filters.equipment} onChange={(e) => set({ equipment: e.target.value })}>
-          <option value="">Equipo</option>
-          {options('equipment').map(([key, text]) => (
-            <option key={key} value={key}>{text}</option>
-          ))}
-        </select>
         <select
-          aria-label="Nivel"
-          value={filters.difficulty}
-          onChange={(e) => set({ difficulty: e.target.value as Difficulty | '' })}
+          className="ex-muscle"
+          aria-label="Grupo muscular"
+          value={filters.muscle}
+          onChange={(e) => set({ muscle: e.target.value })}
         >
-          <option value="">Nivel</option>
-          {(['beginner', 'intermediate', 'advanced'] as const).map((key) => (
-            <option key={key} value={key}>{label(catalog, 'difficulties', key)}</option>
+          <option value="">Todos los grupos musculares</option>
+          {muscles.map(([key, text]) => (
+            <option key={key} value={key}>{text}</option>
           ))}
         </select>
-        <label className="ex-toggle">
-          <input type="checkbox" checked={filters.showAll} onChange={(e) => set({ showAll: e.target.checked })} />
-          Mostrar también los ejercicios retirados
-        </label>
       </div>
 
       <div className="ex-summary">

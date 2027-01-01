@@ -33,18 +33,15 @@ describe('búsqueda', () => {
     expect(search({ query: 'biceps' }).length).toBeGreaterThan(0);
   });
 
-  it('encuentra por nombre en inglés', () => {
+  it('muestra el nombre en inglés y también encuentra en español', () => {
     expect(search({ query: 'barbell bench press' })[0].slug).toBe('barbell-bench-press');
+    expect(search({ query: 'press de banca con barra' })[0].name).toBe('Barbell Bench Press');
   });
 
-  it('combina filtros', () => {
-    const results = search({ muscle: 'Chest', equipment: 'Dumbbell', difficulty: 'beginner' });
+  it('filtra por grupo muscular', () => {
+    const results = search({ muscle: 'Chest' });
     expect(results.length).toBeGreaterThan(0);
-    for (const e of results) {
-      expect(e.primaryMuscles).toContain('Chest');
-      expect(e.equipment).toContain('Dumbbell');
-      expect(e.difficulty).toBe('beginner');
-    }
+    for (const e of results) expect(e.primaryMuscles).toContain('Chest');
   });
 
   it('devuelve vacío si no hay coincidencias', () => {
@@ -53,24 +50,25 @@ describe('búsqueda', () => {
 });
 
 describe('biblioteca de fuerza', () => {
-  const names = (showAll: boolean) => search({ showAll }).map((e) => e.nameEn);
+  const names = () => search({}).map((e) => e.name);
+  const all = catalog.exercises.map((e) => e.name);
 
   it('por defecto deja fuera cardio, movilidad, estiramientos, pliometría y pruebas', () => {
     for (const out of ['Assault Bike', 'Box Jump', 'Doorway Stretch', '3-Minute Step Test']) {
-      expect(names(false)).not.toContain(out);
-      expect(names(true)).toContain(out);
+      expect(names()).not.toContain(out);
+      expect(all).toContain(out);
     }
   });
 
   it('conserva fuerza con peso libre, corporal e isométrica', () => {
     for (const kept of ['Barbell Squat', 'Front Plank on Elbows', 'Turkish Get-Up', 'Dumbbell Cossack Squat']) {
-      expect(names(false)).toContain(kept);
+      expect(names()).toContain(kept);
     }
   });
 
   it('deja fuera lo que requiere cajón o cintas de suspensión, salvo si sirve un banco', () => {
-    for (const out of ['Step Up', 'Box Squats', 'Suspension Row']) expect(names(false)).not.toContain(out);
-    for (const kept of ['Dumbbell Bulgarian Split Squat', 'Negative Pull-Up']) expect(names(false)).toContain(kept);
+    for (const out of ['Step Up', 'Box Squats', 'Suspension Row']) expect(names()).not.toContain(out);
+    for (const kept of ['Dumbbell Bulgarian Split Squat', 'Negative Pull-Up']) expect(names()).toContain(kept);
   });
 
   it('deja fuera lo que requiere banda o balón medicinal', () => {
@@ -78,12 +76,12 @@ describe('biblioteca de fuerza', () => {
       expect(e.equipment).not.toContain('Band');
       expect(e.equipment).not.toContain('Medicine Ball');
     }
-    expect(names(false)).not.toContain('Band Row');
-    expect(names(true)).toContain('Band Row');
+    expect(names()).not.toContain('Band Row');
+    expect(all).toContain('Band Row');
   });
 
   it('un ejercicio retirado se sigue encontrando por id', () => {
-    const bike = catalog.exercises.find((e) => e.nameEn === 'Assault Bike')!;
+    const bike = catalog.exercises.find((e) => e.name === 'Assault Bike')!;
     expect(findExercise(catalog, bike.id)?.name).toBe(bike.name);
   });
 });

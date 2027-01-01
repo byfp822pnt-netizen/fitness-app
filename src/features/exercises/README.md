@@ -14,9 +14,12 @@ La app importa solo desde `index.tsx`: `useExercise`, `ExercisePicker`,
 ## Biblioteca de fuerza
 
 La lista y el selector ocultan los ejercicios retirados según `strength.ts`
-(categorías completas, equipo y ejercicios sueltos). Los 850 siguen en `data/catalog.json`,
-así que las rutinas y registros que usen uno retirado no cambian. La casilla
-"Mostrar también los ejercicios retirados" los recupera.
+(categorías completas, equipo y ejercicios sueltos). Los 850 siguen en
+`data/catalog.json`, así que las rutinas y registros que usen uno retirado no
+cambian. Para recuperar alguno se edita `strength.ts`.
+
+Los nombres se muestran en inglés; la búsqueda también acepta los nombres en
+español. El único filtro es el grupo muscular.
 
 ## Videos
 

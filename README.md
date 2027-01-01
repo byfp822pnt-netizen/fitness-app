@@ -24,7 +24,7 @@ MoveKit (ver `src/main.tsx`): publicarla solo detrás de un inicio de sesión pr
 Datos de ejercicios de [MoveKit](https://movekit.com)
 ([exercise-database](https://github.com/movekit-dev/exercise-database)), con licencia
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptados para esta app (selección de campos
-y traducción al español).
+y textos de apoyo en español).
 
 Los videos y pósteres de MoveKit no están en este repositorio ni tienen licencia CC BY. La app los carga
 desde el servidor de MoveKit, con marca de agua. Su

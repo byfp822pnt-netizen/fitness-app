@@ -4,10 +4,10 @@ export interface CatalogExercise {
   /** `id` canónico de MoveKit: es el que guardan rutinas y registros. */
   id: string;
   slug: string;
-  /** Nombre en español; si MoveKit no lo tradujo, el nombre en inglés. */
+  /** Nombre en inglés: es el que se muestra en toda la app. */
   name: string;
-  nameEn: string;
-  translated: boolean;
+  /** Nombre en español, si MoveKit lo tradujo. Solo sirve para buscar. */
+  nameEs: string | null;
   aliases: string[];
   /** Resumen de una línea de MoveKit (no son instrucciones de técnica). */
   description: string | null;

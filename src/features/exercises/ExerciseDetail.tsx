@@ -86,7 +86,6 @@ export function ExerciseDetail({ catalog, exercise: e, onBack }: Props) {
         <button type="button" className="ex-button" onClick={onBack}>← Volver</button>
       )}
       <h2>{e.name}</h2>
-      {e.translated && <p className="ex-muted" lang="en">{e.nameEn}</p>}
       <Video exercise={e} />
       {e.description && <p>{e.description}</p>}
       <dl className="ex-facts">

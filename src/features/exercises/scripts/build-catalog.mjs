@@ -15,9 +15,8 @@ const exercises = en.map((e) => {
   return {
     id: e.id,
     slug: e.slug,
-    name: t?.name ?? e.name,
-    nameEn: e.name,
-    translated: Boolean(t?.name),
+    name: e.name,
+    nameEs: t?.name ?? null,
     aliases: [...new Set([...(t?.aliases ?? []), ...e.aliases])],
     description: t?.description ?? null,
     primaryMuscles: e.primaryMuscles,
@@ -29,7 +28,7 @@ const exercises = en.map((e) => {
     isUnilateral: e.isUnilateral,
   };
 });
-exercises.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+exercises.sort((a, b) => a.name.localeCompare(b.name, 'en'));
 
 const out = {
   version,
@@ -42,4 +41,4 @@ const out = {
   exercises,
 };
 writeFileSync(new URL('../data/catalog.json', import.meta.url), JSON.stringify(out));
-console.log(exercises.length, 'ejercicios,', exercises.filter((e) => e.translated).length, 'en español');
+console.log(exercises.length, 'ejercicios,', exercises.filter((e) => e.nameEs).length, 'con nombre también en español');
